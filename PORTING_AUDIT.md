@@ -91,6 +91,39 @@ A usable Fabric release is not achieved until all of the following are true:
 - Optional integrations fail gracefully when absent.
 - License and attribution checks pass.
 
+
+## 26.3 Fabric toolchain and implementation reference
+
+A second, newer reference was inspected: `ZurrTum/Create-Fly`, branch `26.3`, commit `a25c2f0393abd951d777bdce0827e68987f30c07` (Nov 12, 2026). It is a separate Fabric port of Create, not an official release from the Create team.
+
+Verified from that branch's build files:
+
+| Component | Create-Fly 26.3 reference |
+| --- | --- |
+| Minecraft | `26.3` |
+| Java | 25 |
+| Fabric Loader | `0.20.1` |
+| Fabric API | `0.165.2+26.3` (compile-only mode is enabled) |
+| Fabric Loom | `1.19-SNAPSHOT` |
+| Gradle wrapper | `9.8.2` |
+| Plugin ID | `net.fabricmc.fabric-loom` |
+| Environment split | Loom `splitEnvironmentSourceSets()` |
+| Access control | `create.classtweaker` |
+| Rendering | Separate client source set and client mixins |
+
+Fabric's own 26.3 guidance recommends Loom 1.17 and Gradle 9.6.0 at its Sep 15 announcement, while its live developer page now lists Loader 0.20.1, Loom 1.19-SNAPSHOT, and Fabric API 0.166.0+26.3. The Create-Fly branch pins an earlier compatible Fabric API 0.165.2+26.3. These are moving toolchain values; use the project reference and verify artifact availability when the actual build is established.
+
+Create-Fly's README says it avoids Porting Lib as a broad NeoForge compatibility layer and instead implements Create-specific mixins/adapters, separates common and client code, and replaces the old Registrate-driven data generation path. Its tree has 3,764 Java files, substantially more than this upstream baseline because it vendors/contains additional Flywheel, Vanillin, and other implementation code. This is evidence of the scale of a complete working port, not a drop-in dependency.
+
+### Reuse and license boundary
+
+Create-Fly's repository declares CC0-1.0, and its tree includes separate license texts for Create, Fabric, Flywheel, NeoForge, and Ponder. Its README explicitly identifies code from those projects and partial code from Fabric and NeoForge. Therefore, do not copy its files into this repository as if all of them were simply MIT-licensed upstream Create code. Any reuse must retain the relevant per-project license notices and be reviewed file-by-file. The current plan is to use it as an implementation and compatibility reference, then port upstream Create changes deliberately.
+
+### Updated implementation decision
+
+The 26.3 port should use the current non-obfuscated Fabric Loom toolchain and split common/client source sets. The existing NeoForge build cannot be converted safely by editing only the root Gradle plugin: the entrypoint, 2,017 source files, rendering paths, networking, registrations, and dependency integrations need actual code migration. The exact Create-Fly implementation provides concrete answers for many of those platform seams, but its Create base is 6.0.9 while this fork starts from upstream 6.0.11. A source-level reconciliation is required before integrating it.
+
+
 ## Current status
 
 - [x] Fork and isolated working branch exist.
