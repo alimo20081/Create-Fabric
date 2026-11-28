@@ -33,7 +33,7 @@ The upstream `LICENSE.md` explicitly places ordinary source files under MIT, whi
 - Record the exact upstream commit used as the baseline.
 - Inventory NeoForge imports, event-bus registrations, registries, capabilities, networking, config, datagen, access transformers, and loader-specific mixins.
 - Inventory external dependencies and identify Fabric-compatible replacements or upstream Fabric variants.
-- Confirm the official Minecraft 26.3 Java/toolchain requirements and compatible Fabric Loader, Fabric API, Loom, mappings, and dependency releases.
+- Confirm the official Minecraft 26.3 Java/toolchain requirements and compatible Fabric Loader, Fabric API, Loom, mappings, and dependency releases. (Initial toolchain research recorded in `PORTING_AUDIT.md`; exact project dependency matrix still pending.)
 - Produce a categorized porting matrix before changing application code.
 
 ### Phase 1 — Fabric build foundation
@@ -76,11 +76,12 @@ The upstream `LICENSE.md` explicitly places ordinary source files under MIT, whi
 - [x] Fork created from the upstream Create repository.
 - [x] Dedicated working branch created: `fabric/26.3-port`.
 - [x] Initial build and license audit recorded.
-- [ ] Full source/dependency compatibility inventory.
+- [x] Repository-scale source/build audit and historical Fabric 26.3 reference review (`PORTING_AUDIT.md`).
+- [ ] Full symbol-level NeoForge API and dependency compatibility inventory.
 - [ ] Fabric Loom build foundation.
 - [ ] First successful Fabric compile.
 - [ ] Client and dedicated-server smoke tests.
 
 ## Important
 
-This document is the initial engineering plan only. The branch is **not yet a working Fabric port**. The next implementation step is the compatibility inventory, followed by the Fabric build foundation.
+This document is the initial engineering plan only. The branch is **not yet a working Fabric port**. The next implementation step is reconciling the upstream 6.0.11 source with the existing Create-Fly 6.0.9 Fabric implementation, then building a pinned 26.3 Fabric toolchain around that source. See `PORTING_AUDIT.md` for the verified reference and licensing boundaries.
